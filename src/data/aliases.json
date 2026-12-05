@@ -1,0 +1,772 @@
+{
+ "DOCUMENT_FIELD_ALIASES": {
+  "cedolino": {
+   "canonical_fields": {
+    "nome": [
+     "nome",
+     "first_name",
+     "given_name",
+     "employee_name",
+     "lavoratore_nome"
+    ],
+    "cognome": [
+     "cognome",
+     "surname",
+     "last_name",
+     "family_name",
+     "lavoratore_cognome"
+    ],
+    "data_assunzione": [
+     "data_assunzione",
+     "hiring_date",
+     "hire_date"
+    ],
+    "periodo_paga": [
+     "periodo_paga",
+     "periodo_retribuzione",
+     "periodo_riferimento",
+     "periodo_referenza",
+     "pay_period"
+    ],
+    "lordo": [
+     "lordo",
+     "totale_lordo",
+     "retribuzione_lorda",
+     "importo_lordo",
+     "gross",
+     "gross_pay",
+     "compenso.lordo",
+     "retribuzioni_corrisposte.retribuzione_lorda",
+     "totale_retribuzione"
+    ],
+    "netto": [
+     "netto",
+     "totale_netto",
+     "retribuzione_netto",
+     "importo_netto",
+     "netto_a_pagare",
+     "net pay",
+     "compenso.netto",
+     "retribuzioni_corrisposte.retribuzione_netto",
+     "netto_busta",
+     "netto_bust",
+     "tota_retribuzione"
+    ],
+    "datore_lavoro": [
+     "datore_lavoro",
+     "datore_di_lavoro",
+     "azienda",
+     "ditta",
+     "employer"
+    ],
+    "ore_lavorate_totale": [
+     "ore_lavorate_totale",
+     "totale_ore_lavorate",
+     "totale_ore",
+     "totale_ore_lavoro",
+     "working_hours_total",
+     "hours_total",
+     "ore_lavorate"
+    ],
+    "ore_lavorate_lavoro_ordinario": [
+     "ore_lavorate.lavoro_ordinario",
+     "lavoro_ordinario"
+    ],
+    "ore_lavorate_assenze": [
+     "ore_lavorate.assenze",
+     "assenze"
+    ],
+    "ore_lavorate_ferie_godute": [
+     "ore_lavorate.ferie_godute",
+     "ferie_godute"
+    ],
+    "ore_lavorate_rol_goduti": [
+     "ore_lavorate.rol_goduti",
+     "rol_goduti"
+    ],
+    "ore_lavorate_patto_stabilita": [
+     "ore_lavorate.patto_stabilita",
+     "patto_stabilita"
+    ],
+    "ore_lavorate_buoni_pasto": [
+     "ore_lavorate.buoni_pasto",
+     "buoni_pasto"
+    ],
+    "trattenute_irpef": [
+     "trattenute.irpef",
+     "trattenute.rpef",
+     "irpef",
+     "rpef"
+    ],
+    "trattenute_conguaglio": [
+     "trattenute.conguaglio",
+     "conguaglio"
+    ],
+    "trattenute_addizionale_regionale": [
+     "trattenute.addizionale_regionale",
+     "addizionale_regionale",
+     "trattenute_addizionale_regionale"
+    ],
+    "trattenute_addizionale_comunale": [
+     "trattenute.addizionale_comunale",
+     "addizionale_comunale",
+     "trattenute_addizionale_comunale"
+    ],
+    "iban": [
+     "iban",
+     "conto_accredito",
+     "coordinate_bancarie_iban"
+    ],
+    "banca": [
+     "banca",
+     "istituto_bancario",
+     "bank"
+    ],
+    "codice_fiscale": [
+     "codice_fiscale",
+     "codice_fiscale_ditta",
+     "fiscal_code",
+     "tax_code"
+    ],
+    "data_nascita": [
+     "data_nascita",
+     "data_nascita_lavoratore",
+     "birth_date"
+    ],
+    "luogo_residenza": [
+     "luogo_residenza",
+     "residenza",
+     "citta_residenza",
+     "città_residenza"
+    ],
+    "posizione": [
+     "posizione",
+     "matricola",
+     "employee_id",
+     "position_id"
+    ],
+    "retribuzione_base": [
+     "retribuzione_base",
+     "base_salary",
+     "paga_base"
+    ],
+    "data_emissione": [
+     "data_emissione",
+     "issue_date",
+     "data_documento"
+    ],
+    "numero_foglio": [
+     "numero_foglio",
+     "foglio",
+     "sheet_number"
+    ],
+    "trattenute_tfr": [
+     "tfr",
+     "quota_tfr",
+     "quota_tfr_mese",
+     "trattenute_tfr"
+    ],
+    "trattenute_esonero_contr_iv": [
+     "esonero_contr_iv",
+     "trattenute_esonero_contr_iv"
+    ],
+    "competenze_lavoro_ordinario": [
+     "competenze_lavoro_ordinario",
+     "lavoro_ordinario"
+    ],
+    "competenze_assenze": [
+     "competenze_assenze",
+     "assenze"
+    ],
+    "competenze_festivita_godute": [
+     "competenze_festivita_godute",
+     "festivita_godute"
+    ],
+    "competenze_ferie_godute": [
+     "competenze_lavoro_ferie_godute",
+     "ferie_godute"
+    ],
+    "indirizzo_ditta": [
+     "indirizzo_ditta",
+     "indirizzo_azienda",
+     "indirizzo_company"
+    ],
+    "autorizzazione_inail": [
+     "autorizzazione_inail",
+     "inail"
+    ]
+   },
+   "field_types": {
+    "nome": "text",
+    "cognome": "text",
+    "data_assunzione": "date",
+    "periodo_paga": "text",
+    "lordo": "number",
+    "netto": "number",
+    "datore_lavoro": "text",
+    "ore_lavorate_totale": "number",
+    "ore_lavorate_lavoro_ordinario": "number",
+    "ore_lavorate_assenze": "number",
+    "ore_lavorate_ferie_godute": "number",
+    "ore_lavorate_rol_goduti": "number",
+    "ore_lavorate_patto_stabilita": "number",
+    "ore_lavorate_buoni_pasto": "number",
+    "trattenute_irpef": "number",
+    "trattenute_conguaglio": "number",
+    "trattenute_addizionale_regionale": "number",
+    "trattenute_addizionale_comunale": "number",
+    "iban": "text",
+    "banca": "text",
+    "codice_fiscale": "text",
+    "data_nascita": "date",
+    "luogo_residenza": "text",
+    "posizione": "text",
+    "retribuzione_base": "number",
+    "data_emissione": "date",
+    "numero_foglio": "text",
+    "trattenute_tfr": "number",
+    "trattenute_esonero_contr_iv": "number",
+    "competenze_lavoro_ordinario": "number",
+    "competenze_assenze": "number",
+    "competenze_festivita_godute": "number",
+    "competenze_ferie_godute": "number",
+    "indirizzo_ditta": "text",
+    "autorizzazione_inail": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "netto",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "bonifico": {
+   "canonical_fields": {
+    "ordinante": [
+     "ordinante",
+     "payer",
+     "sender"
+    ],
+    "beneficiario": [
+     "beneficiario",
+     "recipient",
+     "destinatario",
+     "payee"
+    ],
+    "importo": [
+     "importo",
+     "amount",
+     "importo_totale",
+     "totale",
+     "totale_bonifico",
+     "importo_bonifico",
+     "somma",
+     "valore"
+    ],
+    "data_esecuzione": [
+     "data_esecuzione",
+     "data",
+     "data_bonifico",
+     "data_operazione",
+     "data_transazione",
+     "execution_date",
+     "value_date",
+     "data_disposizione",
+     "data_valuta"
+    ],
+    "iban": [
+     "iban",
+     "conto_accredito",
+     "coordinate_bancarie_iban"
+    ],
+    "banca_beneficiario": [
+     "banca_beneficiario",
+     "beneficiary_bank"
+    ]
+   },
+   "field_types": {
+    "ordinante": "text",
+    "beneficiario": "text",
+    "importo": "number",
+    "data_esecuzione": "date",
+    "iban": "text",
+    "banca_beneficiario": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "importo",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "biglietto": {
+   "canonical_fields": {
+    "nome_passeggero": [
+     "nome_passeggero",
+     "passenger",
+     "passenger_name",
+     "traveller_name",
+     "guest_name",
+     "holder_name"
+    ],
+    "partenza": [
+     "partenza",
+     "departure",
+     "from",
+     "origin",
+     "departure_city",
+     "departure_airport",
+     "aeroporto_partenza",
+     "porto_partenza",
+     "abfahrtshafen"
+    ],
+    "arrivo": [
+     "arrivo",
+     "arrival",
+     "to",
+     "destination",
+     "arrival_city",
+     "arrival_airport",
+     "aeroporto_arrivo",
+     "porto_arrivo",
+     "ankunftshafen"
+    ],
+    "data_partenza": [
+     "data_partenza",
+     "departure_date",
+     "data_volo",
+     "date"
+    ],
+    "orario_partenza": [
+     "orario_partenza",
+     "departure_time",
+     "ora_partenza",
+     "abfahrtszeit"
+    ],
+    "orario_arrivo": [
+     "orario_arrivo",
+     "arrival_time",
+     "ora_arrivo",
+     "ankunftszeit"
+    ],
+    "totale": [
+     "totale",
+     "total_amount",
+     "grand_total",
+     "costo_totale",
+     "prezzo_totale",
+     "total_payment_amount",
+     "importo_totale",
+     "total_cost"
+    ],
+    "numero_volo": [
+     "numero_volo",
+     "flight_number",
+     "flight"
+    ]
+   },
+   "field_types": {
+    "nome_passeggero": "text",
+    "partenza": "text",
+    "arrivo": "text",
+    "data_partenza": "date",
+    "orario_partenza": "text",
+    "orario_arrivo": "text",
+    "totale": "number",
+    "numero_volo": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "totale",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "passaporto": {
+   "canonical_fields": {
+    "nome": [
+     "nome",
+     "given_name",
+     "first_name"
+    ],
+    "cognome": [
+     "cognome",
+     "surname",
+     "last_name",
+     "family_name"
+    ],
+    "numero_passaporto": [
+     "numero_passaporto",
+     "passport_number",
+     "document_number"
+    ],
+    "data_nascita": [
+     "data_nascita",
+     "birth_date"
+    ],
+    "data_scadenza": [
+     "data_scadenza",
+     "scadenza",
+     "expiry_date",
+     "date_of_expiry",
+     "expiry"
+    ]
+   },
+   "field_types": {
+    "nome": "text",
+    "cognome": "text",
+    "numero_passaporto": "text",
+    "data_nascita": "date",
+    "data_scadenza": "date"
+   },
+   "query_rules": {
+    "default_numeric_field": null,
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "fattura": {
+   "canonical_fields": {
+    "fornitore": [
+     "fornitore",
+     "supplier",
+     "vendor",
+     "azienda",
+     "ditta"
+    ],
+    "numero_fattura": [
+     "numero_fattura",
+     "invoice_number",
+     "numero_documento"
+    ],
+    "data_fattura": [
+     "data_fattura",
+     "invoice_date",
+     "data_emissione",
+     "issue_date"
+    ],
+    "totale": [
+     "totale",
+     "totale_fattura",
+     "importo_totale",
+     "total_amount",
+     "grand_total"
+    ]
+   },
+   "field_types": {
+    "fornitore": "text",
+    "numero_fattura": "text",
+    "data_fattura": "date",
+    "totale": "number"
+   },
+   "query_rules": {
+    "default_numeric_field": "totale",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "contratto": {
+   "canonical_fields": {
+    "nome": [
+     "nome",
+     "nome_dipendente",
+     "nome_lavoratore",
+     "recipient.name",
+     "lavoratore.nome",
+     "dipendente.nome"
+    ],
+    "codice_fiscale": [
+     "codice_fiscale",
+     "recipient.code",
+     "lavoratore.codice_fiscale",
+     "dipendente.codice_fiscale"
+    ],
+    "data_inizio": [
+     "data_inizio",
+     "decorrenza",
+     "decorrenza.inizio",
+     "contract.start_date",
+     "condizioni.decorrenza"
+    ],
+    "ral": [
+     "ral",
+     "retribuzione_lorda_annuale",
+     "contract.salary.annual_gross",
+     "trattamento_retributivo.retribuzione_lorda_annuale",
+     "retribuzione.annuale_lorda"
+    ],
+    "datore_lavoro": [
+     "datore_lavoro",
+     "datore_lavoro.nome",
+     "nome_datore_lavoro",
+     "azienda",
+     "societa",
+     "società",
+     "employer"
+    ],
+    "sede_lavoro": [
+     "sede_lavoro",
+     "sede_lavoro.indirizzo",
+     "contract.workplace.location",
+     "condizioni.sede_lavoro"
+    ]
+   },
+   "field_types": {
+    "nome": "text",
+    "codice_fiscale": "text",
+    "data_inizio": "date",
+    "ral": "number",
+    "datore_lavoro": "text",
+    "sede_lavoro": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "ral",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "ordine_acquisto": {
+   "canonical_fields": {
+    "numero_ordine_acquisto": [
+     "numero_ordine_acquisto",
+     "ordine_acquisto",
+     "numero_oda",
+     "numero ordine",
+     "numero ordine acquisto",
+     "oda",
+     "purchase_order_number"
+    ],
+    "accordo_quadro_data": [
+     "accordo_quadro_data",
+     "data_accordo_quadro",
+     "accordo quadro data"
+    ],
+    "fornitore": [
+     "fornitore",
+     "nome_fornitore",
+     "supplier",
+     "vendor"
+    ],
+    "partita_iva_fornitore": [
+     "partita_iva_fornitore",
+     "piva_fornitore",
+     "pivafornitore",
+     "vat_supplier"
+    ],
+    "data_documento": [
+     "data_documento",
+     "data_oda",
+     "data ordine",
+     "data ordine acquisto"
+    ],
+    "importo": [
+     "importo",
+     "totale",
+     "importo_totale",
+     "valore_ordine"
+    ],
+    "oggetto": [
+     "oggetto",
+     "descrizione",
+     "prestazione_servizi",
+     "richiesta_fornitura"
+    ]
+   },
+   "field_types": {
+    "numero_ordine_acquisto": "text",
+    "accordo_quadro_data": "date",
+    "fornitore": "text",
+    "partita_iva_fornitore": "text",
+    "data_documento": "date",
+    "importo": "number",
+    "oggetto": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "importo",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  },
+  "curriculum": {
+   "canonical_fields": {
+    "nome": [
+     "nome",
+     "first_name",
+     "given_name",
+     "candidate_name",
+     "candidato_nome"
+    ],
+    "cognome": [
+     "cognome",
+     "surname",
+     "last_name",
+     "family_name",
+     "candidato_cognome"
+    ],
+    "email": [
+     "email",
+     "mail",
+     "e-mail",
+     "indirizzo_email",
+     "email_address"
+    ],
+    "telefono": [
+     "telefono",
+     "cellulare",
+     "numero_telefono",
+     "phone",
+     "mobile",
+     "phone_number"
+    ],
+    "indirizzo": [
+     "indirizzo",
+     "residenza",
+     "domicilio",
+     "address",
+     "location"
+    ],
+    "data_nascita": [
+     "data_nascita",
+     "birth_date",
+     "date_of_birth"
+    ],
+    "nazionalita": [
+     "nazionalita",
+     "nazionalità",
+     "nationality"
+    ],
+    "titolo_studio": [
+     "titolo_studio",
+     "istruzione",
+     "education",
+     "degree",
+     "qualification"
+    ],
+    "esperienza": [
+     "esperienza",
+     "esperienze_lavorative",
+     "work_experience",
+     "professional_experience",
+     "employment_history"
+    ],
+    "competenze": [
+     "competenze",
+     "skills",
+     "technical_skills",
+     "hard_skills"
+    ],
+    "lingue": [
+     "lingue",
+     "languages",
+     "language_skills"
+    ],
+    "certificazioni": [
+     "certificazioni",
+     "certificates",
+     "certifications"
+    ],
+    "anni_esperienza": [
+     "anni_esperienza",
+     "years_experience",
+     "years_of_experience",
+     "esperienza_anni"
+    ],
+    "ruolo": [
+     "ruolo",
+     "posizione",
+     "job_title",
+     "profile",
+     "profession"
+    ]
+   },
+   "field_types": {
+    "nome": "text",
+    "cognome": "text",
+    "email": "text",
+    "telefono": "text",
+    "indirizzo": "text",
+    "data_nascita": "date",
+    "nazionalita": "text",
+    "titolo_studio": "text",
+    "esperienza": "text",
+    "competenze": "text",
+    "lingue": "text",
+    "certificazioni": "text",
+    "anni_esperienza": "number",
+    "ruolo": "text"
+   },
+   "query_rules": {
+    "default_numeric_field": "anni_esperienza",
+    "default_numeric_operator": "="
+   },
+   "required_fields": []
+  }
+ },
+ "DOCUMENT_TYPE_ALIASES": {
+  "cedolino": [
+   "cedolino",
+   "busta paga",
+   "cedolino paga",
+   "cedolino stipendio",
+   "pay slip",
+   "payslip"
+  ],
+  "bonifico": [
+   "bonifico",
+   "ricevuta di bonifico",
+   "contabile bancaria",
+   "documento bancario",
+   "ricevuta bancaria",
+   "movimenti bancari",
+   "movimento bancario",
+   "trasferimenti bancari",
+   "soldi inviati",
+   "pagamenti"
+  ],
+  "biglietto": [
+   "biglietto",
+   "e-ticket",
+   "eticket",
+   "ticket",
+   "biglietto aereo",
+   "boarding pass",
+   "prenotazione",
+   "biglietto traghetto",
+   "viaggio",
+   "documento di viaggio",
+   "travel document",
+   "voli",
+   "volo"
+  ],
+  "passaporto": [
+   "passaporto",
+   "passport",
+   "passeport",
+   "documento di identita",
+   "documento di identità"
+  ],
+  "fattura": [
+   "fattura",
+   "invoice"
+  ],
+  "contratto": [
+   "contratto",
+   "contract",
+   "lettera assunzione",
+   "employment contract"
+  ],
+  "ordine_acquisto": [
+   "ordine_acquisto",
+   "ordine acquisto",
+   "ordine di acquisto",
+   "oda",
+   "o d a",
+   "purchase order"
+  ],
+  "curriculum": [
+   "curriculum",
+   "cv",
+   "curriculum vitae",
+   "resume",
+   "résumé",
+   "profilo professionale"
+  ]
+ }
+}

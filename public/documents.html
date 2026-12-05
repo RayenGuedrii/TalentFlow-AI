@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione documenti — TALENTFLOW AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" type="image/jpeg" href="/icon.jpg">
+<style>
+
+.tbl th.sortable{cursor:pointer;user-select:none}
+.tbl th.sortable:hover{color:var(--slate-600)}
+.tbl th .arrow{opacity:.35;font-size:.7rem;margin-left:4px}
+.tbl th.is-sorted .arrow{opacity:1;color:var(--blue-600)}
+.iconbtn{display:inline-grid;place-items:center;width:30px;height:30px;border:0;border-radius:var(--r-sm);
+  background:var(--blue-50);color:var(--blue-600);cursor:pointer;transition:background .15s,color .15s}
+.iconbtn:hover{background:var(--blue-100)}
+.iconbtn svg{width:16px;height:16px}
+.iconbtn--danger{background:var(--red-bg);color:var(--red)}
+.iconbtn--danger:hover{filter:brightness(.95)}
+.iconbtn[disabled]{opacity:.35;cursor:not-allowed}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.ext{font-family:var(--mono);font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:99px;
+  background:var(--red-bg);color:var(--red);letter-spacing:.04em}
+.ext--doc{background:var(--blue-50);color:var(--blue-600)}
+.ext--img{background:var(--green-bg);color:var(--green)}
+.size{font-family:var(--mono);font-size:.78rem;text-align:right;white-space:nowrap}
+.size--zero{color:var(--slate-300)}
+.num{font-family:var(--mono);font-size:.78rem;color:var(--slate-500)}
+.rowsel{width:36px}
+.bulkbar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--blue-50);
+  border-radius:var(--r-sm);margin-bottom:14px;font-size:.85rem}
+.bulkbar[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <span class="brand">
+      <span class="logo" aria-hidden="true">
+        <img src="/icon.jpg" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block;">
+      </span>
+      <span><span class="brand__t">TALENTFLOW AI</span>
+        <span class="brand__s">Gestione documenti</span></span>
+    </span>
+    <div class="masthead__right">
+      <a class="btn btn--ghost btn--sm" href="/index.html">&larr; Torna all'applicazione</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Documenti</h1>
+      <p id="lede">Elenco completo dell'archivio.</p>
+    </div>
+    <div class="head__actions">
+      <a class="btn btn--ghost btn--sm" href="/api/export/documents.csv">Esporta CSV</a>
+      <button class="btn btn--ghost btn--sm" id="reload">Aggiorna</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="card__head">
+        <h2>Archivio</h2>
+        <div class="toolbar">
+          <div class="field field--icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" placeholder="Nome file">
+          </div>
+          <select id="tipo"><option value="">Tutti i tipi</option></select>
+          <select id="perPage">
+            <option value="25">25 per pagina</option>
+            <option value="50" selected>50 per pagina</option>
+            <option value="100">100 per pagina</option>
+          </select>
+          <button class="btn btn--primary btn--sm" id="apply">Filtra</button>
+        </div>
+      </div>
+
+      <div class="bulkbar" id="bulkbar" hidden>
+        <span id="bulkCount"></span>
+        <button class="btn btn--ghost btn--sm" id="bulkDelete">Elimina selezionati</button>
+        <button class="btn-link btn-link--muted" id="bulkClear">Annulla</button>
+      </div>
+
+      <div class="tablewrap">
+        <table class="tbl">
+          <thead><tr>
+            <th class="rowsel"><input type="checkbox" id="selAll" title="Seleziona tutto"></th>
+            <th class="sortable" data-sort="id" style="width:70px">ID<span class="arrow">&#9660;</span></th>
+            <th class="sortable" data-sort="tipo_documento" style="width:150px">Tipo documento<span class="arrow">&#9660;</span></th>
+            <th class="sortable" data-sort="file_name">File<span class="arrow">&#9660;</span></th>
+            <th class="sortable" data-sort="extension" style="width:110px">Estensione<span class="arrow">&#9660;</span></th>
+            <th class="sortable" data-sort="size_bytes" style="width:110px;text-align:right">Dimensione<span class="arrow">&#9660;</span></th>
+            <th class="sortable" data-sort="data_creazione" style="width:170px">Data creazione<span class="arrow">&#9660;</span></th>
+            <th style="width:80px;text-align:center">Campi</th>
+            <th style="width:120px;text-align:right">Azioni</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+const state = { docs: [], total: 0, page: 0, perPage: 50, sort: 'id', dir: -1, selected: new Set() };
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function toast(message, isError = false) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.className = 'toast is-on' + (isError ? ' toast--err' : '');
+  setTimeout(() => { el.className = 'toast'; }, 3200);
+}
+
+function humanSize(bytes) {
+  if (!bytes) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+  if (unit === 0) return `${Math.round(value)} B`;
+
+  const decimals = value < 10 ? 2 : value < 100 ? 1 : 0;
+  return `${value.toFixed(decimals)} ${units[unit]}`;
+}
+
+function when(value) {
+  if (!value) return '—';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '—';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} `
+    + `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function extClass(ext) {
+  if (['DOCX', 'DOC'].includes(ext)) return 'ext ext--doc';
+  if (['JPG', 'JPEG', 'PNG', 'WEBP', 'TIFF', 'TIF', 'BMP'].includes(ext)) return 'ext ext--img';
+  return 'ext';
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, { credentials: 'same-origin', ...options });
+  if (response.status === 401) { location.href = '/login'; throw new Error('Sessione scaduta'); }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.error || `Errore ${response.status}`);
+  return data;
+}
+
+async function load() {
+  $('#rows').innerHTML = `<tr><td colspan="9" style="padding:28px;text-align:center;color:var(--slate-400)">Caricamento…</td></tr>`;
+  const params = new URLSearchParams({
+    limit: state.perPage,
+    offset: state.page * state.perPage,
+  });
+  if ($('#q').value.trim()) params.set('q', $('#q').value.trim());
+  if ($('#tipo').value) params.set('tipo', $('#tipo').value);
+
+  try {
+    const data = await api(`/api/documents?${params}`);
+    state.docs = data.documents || [];
+    state.total = data.total || 0;
+    fillTypes();
+    render();
+  } catch (err) {
+    $('#rows').innerHTML = `<tr><td colspan="9" style="padding:28px;text-align:center;color:var(--red)">${esc(err.message)}</td></tr>`;
+  }
+}
+
+function fillTypes() {
+  const select = $('#tipo');
+  const current = select.value;
+  const types = [...new Set(state.docs.map((d) => d.tipo_documento).filter(Boolean))].sort();
+  for (const type of types) {
+    if ([...select.options].some((o) => o.value === type)) continue;
+    const option = document.createElement('option');
+    option.value = type;
+    option.textContent = type;
+    select.appendChild(option);
+  }
+  select.value = current;
+}
+
+function render() {
+
+  const sorted = [...state.docs].sort((a, b) => {
+    const x = a[state.sort];
+    const y = b[state.sort];
+    if (typeof x === 'number' && typeof y === 'number') return (x - y) * state.dir;
+    return String(x ?? '').localeCompare(String(y ?? ''), 'it', { numeric: true }) * state.dir;
+  });
+
+  $('#lede').textContent = `${state.total} documenti in archivio.`;
+
+  if (!sorted.length) {
+    $('#rows').innerHTML = `<tr><td colspan="9" style="padding:28px;text-align:center;color:var(--slate-400)">Nessun documento.</td></tr>`;
+    renderPager();
+    return;
+  }
+
+  $('#rows').innerHTML = sorted.map((doc) => {
+    const fieldCount = Object.keys(doc.fields || {}).length;
+    const missing = !doc.has_file;
+    return `<tr data-id="${doc.id}">
+      <td><input type="checkbox" class="rowcheck" data-id="${doc.id}" ${state.selected.has(doc.id) ? 'checked' : ''}></td>
+      <td class="num">${doc.id}</td>
+      <td><span class="badge badge--info">${esc(doc.tipo_documento || 'generico')}</span></td>
+      <td class="nm" title="${esc(doc.file_name)}">${esc(doc.file_name || '—')}</td>
+      <td>${doc.extension ? `<span class="${extClass(doc.extension)}">${esc(doc.extension)}</span>` : '—'}</td>
+      <td class="size${missing ? ' size--zero' : ''}" title="${missing ? 'File non presente su disco' : ''}">${humanSize(doc.size_bytes)}</td>
+      <td class="num">${when(doc.data_creazione)}</td>
+      <td style="text-align:center" class="num">${fieldCount}</td>
+      <td>
+        <div class="actions">
+          <button class="iconbtn" data-view="${doc.id}" ${missing ? 'disabled' : ''}
+                  title="${missing ? 'File originale non disponibile' : 'Visualizza il documento'}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="iconbtn" data-word="${doc.id}" title="Scarica il Word">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </button>
+          <button class="iconbtn iconbtn--danger" data-del="${doc.id}" title="Elimina il documento">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  $$('[data-view]').forEach((b) => b.addEventListener('click',
+    () => window.open(`/api/documents/${b.dataset.view}/file`, '_blank', 'noopener')));
+  $$('[data-word]').forEach((b) => b.addEventListener('click',
+    () => { location.href = `/api/documents/${b.dataset.word}/word`; }));
+  $$('[data-del]').forEach((b) => b.addEventListener('click', () => remove(Number(b.dataset.del))));
+  $$('.rowcheck').forEach((c) => c.addEventListener('change', () => {
+    const id = Number(c.dataset.id);
+    if (c.checked) state.selected.add(id); else state.selected.delete(id);
+    renderBulk();
+  }));
+
+  renderBulk();
+  renderPager();
+}
+
+function renderBulk() {
+  const n = state.selected.size;
+  $('#bulkbar').hidden = n === 0;
+  $('#bulkCount').textContent = `${n} document${n === 1 ? 'o selezionato' : 'i selezionati'}`;
+  $('#selAll').checked = n > 0 && n === state.docs.length;
+}
+
+function renderPager() {
+  const pages = Math.ceil(state.total / state.perPage);
+  if (pages <= 1) { $('#pager').innerHTML = ''; return; }
+
+  const buttons = [];
+  buttons.push(`<button class="btn btn--ghost btn--sm" data-page="${state.page - 1}" ${state.page === 0 ? 'disabled' : ''}>&larr;</button>`);
+  buttons.push(`<span class="num" style="padding:0 12px">Pagina ${state.page + 1} di ${pages}</span>`);
+  buttons.push(`<button class="btn btn--ghost btn--sm" data-page="${state.page + 1}" ${state.page + 1 >= pages ? 'disabled' : ''}>&rarr;</button>`);
+  $('#pager').innerHTML = buttons.join('');
+
+  $$('#pager [data-page]').forEach((b) => b.addEventListener('click', () => {
+    state.page = Number(b.dataset.page);
+    state.selected.clear();
+    load();
+  }));
+}
+
+async function remove(id) {
+  const doc = state.docs.find((d) => d.id === id);
+  if (!confirm(`Eliminare definitivamente il documento ${id}?\n${doc ? doc.file_name : ''}\n\nI campi estratti e l'indice vengono rimossi. L'operazione non è reversibile.`)) return;
+  try {
+    await api(`/api/documents/${id}`, { method: 'DELETE' });
+    state.selected.delete(id);
+    toast(`Documento ${id} eliminato.`);
+    load();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function removeSelected() {
+  const ids = [...state.selected];
+  if (!ids.length) return;
+  if (!confirm(`Eliminare definitivamente ${ids.length} documenti?\n\nL'operazione non è reversibile.`)) return;
+
+  let done = 0;
+  let failed = 0;
+  for (const id of ids) {
+    try { await api(`/api/documents/${id}`, { method: 'DELETE' }); done++; }
+    catch { failed++; }
+  }
+  state.selected.clear();
+  toast(failed ? `${done} eliminati, ${failed} non riusciti.` : `${done} documenti eliminati.`, failed > 0);
+  load();
+}
+
+$$('.sortable').forEach((th) => th.addEventListener('click', () => {
+  const key = th.dataset.sort;
+  if (state.sort === key) state.dir = -state.dir;
+  else { state.sort = key; state.dir = 1; }
+  $$('.sortable').forEach((h) => h.classList.remove('is-sorted'));
+  th.classList.add('is-sorted');
+  th.querySelector('.arrow').innerHTML = state.dir === 1 ? '&#9650;' : '&#9660;';
+  render();
+}));
+
+$('#apply').addEventListener('click', () => { state.page = 0; state.selected.clear(); load(); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { state.page = 0; load(); } });
+$('#reload').addEventListener('click', load);
+$('#perPage').addEventListener('change', (e) => {
+  state.perPage = Number(e.target.value);
+  state.page = 0;
+  load();
+});
+$('#selAll').addEventListener('change', (e) => {
+  state.selected.clear();
+  if (e.target.checked) state.docs.forEach((d) => state.selected.add(d.id));
+  render();
+});
+$('#bulkDelete').addEventListener('click', removeSelected);
+$('#bulkClear').addEventListener('click', () => { state.selected.clear(); render(); });
+
+load();
+</script>
+</body>
+</html>

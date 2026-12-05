@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALENTFLOW AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" type="image/jpeg" href="/icon.jpg">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <span class="brand">
+      <span class="logo" aria-hidden="true">
+        <img src="/icon.jpg" alt="TALENTFLOW AI" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block;">
+      </span>
+      <span><span class="brand__t">TALENTFLOW AI</span>
+        <span class="brand__s">Semantic Talent &amp; Document Intelligence</span></span>
+    </span>
+
+    <div class="masthead__right">
+      <span class="conn"><span class="dot" id="connDot"></span>
+        <span id="connLabel" data-i18n="conn.wait">Connessione…</span></span>
+
+      <button class="langswitch" id="langSwitch" data-i18n-title="lang.switch" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>
+          <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/>
+        </svg>
+        <span class="langswitch__codes"><b data-lang="it">IT</b><i>/</i><b data-lang="en">EN</b></span>
+      </button>
+
+      <div class="account" id="account" hidden>
+        <span class="avatar" id="avatar"></span>
+        <span><span class="account__name" id="accountName"></span>
+          <span class="account__role" id="accountRole"></span></span>
+        <button class="btn btn--ghost btn--sm" id="logout" data-i18n="account.logout">Esci</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Sezioni">
+      <button class="nav__item is-active" data-view="documents"><span data-i18n="nav.documents">Document Flow</span></button>
+      <button class="nav__item" data-view="profiles"><span data-i18n="nav.profiles">Talent Profiles</span></button>
+      <button class="nav__item" data-view="matching"><span data-i18n="nav.matching">Job Matching</span></button>
+      <button class="nav__item" data-view="positions"><span data-i18n="nav.positions">Job pubblicati</span></button>
+      <button class="nav__item" data-view="insights"><span data-i18n="nav.insights">AI Insights</span></button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="viewTitle">Document Flow</h1>
+      <p id="viewLede">Carica i documenti: vengono letti, classificati e indicizzati.</p>
+    </div>
+    <div class="head__actions" id="headActions"></div>
+  </div>
+
+    <div class="content">
+
+      <section class="view is-active" data-view="documents">
+        <div class="statgrid">
+          <div class="stat stat--blue"><span class="stat__k" data-i18n="stat.documents">Totale documenti</span><span class="stat__v" data-stat="documents">—</span></div>
+          <div class="stat stat--green"><span class="stat__k" data-i18n="stat.profiles">Profili</span><span class="stat__v" data-stat="profiles">—</span></div>
+          <div class="stat stat--violet"><span class="stat__k" data-i18n="stat.vectors">Vettori indicizzati</span><span class="stat__v" data-stat="vectors">—</span></div>
+          <div class="stat stat--slate"><span class="stat__k" data-i18n="stat.last">Ultimo upload</span><span class="stat__v stat__v--sm" data-stat="last">—</span></div>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.jpg,.jpeg,.png,.bmp,.tiff,.webp" hidden>
+          <span class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/></svg>
+          </span>
+          <span class="dropzone__title" data-i18n="drop.title">Trascina i file oppure <b>sfoglia</b></span>
+          <span class="dropzone__hint" data-i18n="drop.hint">PDF · DOCX · JPG · PNG · TIFF · WEBP — fino a 30 file, 50 MB ciascuno</span>
+        </label>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 data-i18n="jobs.title">Lavorazioni</h2>
+            <button class="btn btn--ghost btn--sm" id="refreshJobs" data-i18n="jobs.refresh">Aggiorna</button>
+          </div>
+          <div class="list" id="jobList"></div>
+        </div>
+
+        <form class="searchbox" id="searchForm">
+          <svg class="searchbox__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" autocomplete="off">
+          <button class="btn btn--primary" type="submit" data-i18n="search.submit">Cerca</button>
+        </form>
+
+        <div class="interp" id="searchPlan" hidden></div>
+        <div class="list list--plain" id="searchList"></div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 data-i18n="docs.title">Documenti</h2>
+            <div class="toolbar">
+              <div class="field field--icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="nameFilter" data-i18n-ph="docs.filename" placeholder="Nome file">
+              </div>
+              <select id="typeFilter"><option value="" data-i18n="docs.alltypes">Tutti i tipi</option></select>
+              <button class="btn btn--primary btn--sm" id="applyFilter" data-i18n="docs.filter">Filtra</button>
+              <a class="btn btn--ghost btn--sm" id="exportDocs" href="/api/export/documents.csv" data-i18n="docs.export">Esporta CSV</a>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table class="tbl">
+              <thead><tr>
+                <th style="width:70px" data-i18n="docs.col.id">ID</th>
+                <th style="width:140px" data-i18n="docs.col.type">Tipo documento</th>
+                <th data-i18n="docs.col.file">File</th>
+                <th style="width:100px" data-i18n="docs.col.ext">Estensione</th>
+                <th style="width:110px;text-align:right" data-i18n="docs.col.size">Dimensione</th>
+                <th style="width:165px" data-i18n="docs.col.date">Data creazione</th>
+                <th style="width:80px;text-align:center" data-i18n="docs.col.details">Dettagli</th>
+                <th style="width:100px;text-align:right" data-i18n="docs.col.actions">Azioni</th>
+              </tr></thead>
+              <tbody id="documentList"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="docPager"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="profiles">
+
+        <div class="filterbar">
+          <input type="search" id="profileFilter" data-i18n-ph="talent.searchProfiles" placeholder="Nome, ruolo o competenza">
+          <select id="profileType">
+            <option value="" data-i18n="pf.allTypes">Tutti i tipi</option>
+            <option value="candidate" data-i18n="pf.candidates">Candidati</option>
+            <option value="employee" data-i18n="pf.employees">Dipendenti</option>
+          </select>
+          <select id="profileCv">
+            <option value="" data-i18n="pf.cvAny">CV: indifferente</option>
+            <option value="y" data-i18n="pf.cvYes">Con CV</option>
+            <option value="n" data-i18n="pf.cvNo">Senza CV</option>
+          </select>
+          <button class="btn btn--ghost btn--sm" id="reloadProfiles" data-i18n="jobs.refresh">Aggiorna</button>
+          <a class="btn btn--ghost btn--sm" href="/api/export/profiles.csv" data-i18n="docs.export">Esporta CSV</a>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 data-i18n="talent.profiles">Profili</h2>
+            <span class="badge badge--neutral mono" id="profileCount">—</span>
+          </div>
+          <div class="tablewrap">
+            <table class="tbl">
+              <thead><tr>
+                <th style="width:52px">ID</th>
+                <th data-i18n="pf.name">Nome</th>
+                <th data-i18n="pf.role">Ruolo</th>
+                <th style="width:104px" data-i18n="pf.type">Tipo</th>
+                <th style="width:136px" data-i18n="pf.completeness">Completezza</th>
+                <th data-i18n="pf.skills">Competenze</th>
+                <th style="width:168px" data-i18n="pf.bestPos">Miglior posizione</th>
+                <th style="width:74px"></th>
+              </tr></thead>
+              <tbody id="profileRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="matching">
+        <div class="split">
+          <div class="card">
+            <div class="card__head"><h2 data-i18n="talent.position">Posizione aperta</h2></div>
+            <div class="card__body">
+              <textarea id="jobInput" rows="9" data-i18n-ph="talent.placeholder"></textarea>
+              <div class="row-actions">
+                <button class="btn btn--primary" id="runMatch" data-i18n="talent.run">Confronta profili</button>
+                <button class="btn btn--ghost" id="rebuildProfiles" data-i18n="talent.rebuild">Ricostruisci profili</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="reqCard" hidden>
+            <div class="card__head"><h2 data-i18n="talent.requirements">Requisiti estratti</h2></div>
+            <div class="card__body" id="requirements"></div>
+          </div>
+        </div>
+        <div class="list list--plain" id="matchList"></div>
+      </section>
+
+      <section class="view" data-view="positions">
+
+        <div class="card">
+          <div class="card__head">
+            <h2 data-i18n="pos.publish">Pubblica una posizione</h2>
+            <div class="toolbar">
+              <button class="btn btn--ghost btn--sm" id="posPending" data-i18n="pos.processPending">Processa in attesa</button>
+              <button class="btn btn--ghost btn--sm" id="posRecalc" data-i18n="pos.recalcAll">Ricalcola tutti</button>
+            </div>
+          </div>
+          <div class="card__body">
+            <input type="text" id="posTitle" data-i18n-ph="pos.titlePh" placeholder="Titolo della posizione" style="margin-bottom:9px">
+            <textarea id="posDesc" rows="5" data-i18n-ph="pos.descPh"></textarea>
+            <div class="row-actions">
+              <button class="btn btn--primary" id="posPublish" data-i18n="pos.publishBtn">Pubblica e calcola</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <div class="card__head">
+              <h2 data-i18n="pos.list">Posizioni</h2>
+              <span class="badge badge--neutral" id="posCount">—</span>
+            </div>
+            <div class="list" id="posList"></div>
+          </div>
+          <div id="posPanel"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="insights">
+
+        <div class="grid-kpi" id="insKpis"></div>
+
+        <div class="split">
+          <div class="card">
+            <div class="card__head">
+              <div><h2 data-i18n="ins.gapTitle">Domanda contro disponibilità</h2>
+                <p class="item__meta" data-i18n="ins.gapLede">Competenze richieste dalle posizioni, confrontate con i profili che le possiedono.</p></div>
+            </div>
+            <div class="card__body" id="insGap"></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h2 data-i18n="ins.distTitle">Distribuzione dei punteggi</h2></div>
+            <div class="card__body" id="insDist"></div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <div class="card__head"><h2 data-i18n="ins.typesTitle">Composizione dell'archivio</h2></div>
+            <div class="card__body" id="insTypes"></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h2 data-i18n="ins.topTitle">Migliori abbinamenti</h2></div>
+            <div class="list" id="insTop"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div><h2 data-i18n="ins.alertsTitle">Punti di attenzione</h2>
+              <p class="item__meta" data-i18n="ins.alertsLede">Derivati dai dati, non generati dal modello.</p></div>
+          </div>
+          <div class="list" id="insAlerts"></div>
+        </div>
+      </section>
+
+  </div>
+</div>
+
+<div class="scrim" id="scrim"><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="AI Talent Insights"></aside></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/js/app.js" type="module"></script>
+</body>
+</html>

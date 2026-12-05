@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accedi — TALENTFLOW AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" type="image/jpeg" href="/icon.jpg">
+<style>
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.auth__panel{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:56px 7vw;background:var(--slate-900);color:#fff;position:relative;overflow:hidden}
+.auth__panel::after{content:'';position:absolute;inset:0;background:
+ radial-gradient(680px 420px at 12% 8%,rgba(37,99,235,.30),transparent 62%),
+ radial-gradient(560px 380px at 88% 92%,rgba(124,58,237,.22),transparent 60%)}
+.auth__panel>*{position:relative;z-index:1}
+.auth__claim{font-size:clamp(1.7rem,3.1vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.12;max-width:15ch}
+.auth__sub{color:#94A3B8;font-size:.95rem;max-width:44ch;line-height:1.65}
+.auth__pts{display:flex;flex-direction:column;gap:13px;margin-top:6px}
+.auth__pt{display:flex;gap:11px;align-items:flex-start;font-size:.88rem;color:#CBD5E1}
+.auth__pt b{display:block;color:#fff;font-weight:600;font-size:.9rem;margin-bottom:1px}
+.auth__tick{flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;background:rgba(37,99,235,.22);display:grid;place-items:center;color:#93C5FD}
+.auth__tick svg{width:11px;height:11px}
+.auth__form{display:flex;flex-direction:column;justify-content:center;padding:56px 7vw;background:#fff}
+.auth__box{width:100%;max-width:372px;margin:0 auto}
+.auth__field{margin-bottom:15px}
+.auth__field label{display:block;font-size:.79rem;font-weight:600;color:var(--slate-600);margin-bottom:6px}
+.auth__field input{width:100%;padding:11px 13px;font-size:.93rem}
+.auth__pw{position:relative}
+.auth__eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;padding:7px;color:var(--slate-400);cursor:pointer;line-height:0}
+.auth__eye:hover{color:var(--slate-700)}
+.auth__eye svg{width:17px;height:17px}
+.auth__submit{width:100%;justify-content:center;padding:12px;font-size:.9rem;margin-top:6px}
+.auth__err{display:none;margin-bottom:15px;padding:11px 13px;border-radius:var(--r-sm);background:var(--red-bg);color:#991B1B;font-size:.83rem;font-weight:500}
+.auth__err.on{display:block}
+.auth__foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--slate-200);font-size:.76rem;color:var(--slate-400);line-height:1.6}
+.langswitch{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--slate-200);border-radius:var(--r);background:#fff;color:var(--slate-500);cursor:pointer;box-shadow:var(--sh-sm);transition:border-color .15s,color .15s,box-shadow .15s;font-family:var(--ui);font-size:.84rem}
+.langswitch:hover{border-color:var(--blue-500);color:var(--blue-600);box-shadow:0 2px 8px rgba(37,99,235,.16)}
+.langswitch svg{width:16px;height:16px;flex:none}
+.langswitch__codes{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:.73rem;font-weight:500}
+.langswitch__codes b{font-weight:500;color:var(--slate-400);transition:color .15s}
+.langswitch__codes i{font-style:normal;color:var(--slate-300)}
+.langswitch__codes b.is-on{color:var(--blue-600);font-weight:700}
+@media(max-width:900px){.auth{grid-template-columns:1fr}.auth__panel{padding:40px 24px;gap:18px}.auth__pts{display:none}.auth__form{padding:40px 24px}}
+</style>
+</head>
+<body>
+<div class="auth">
+
+  <section class="auth__panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%">
+      <span class="logo logo--lg" aria-hidden="true">
+        <img src="/icon.jpg" alt="TALENTFLOW AI" style="width:56px;height:56px;border-radius:17px;object-fit:cover;display:block;">
+      </span>
+      <button class="langswitch" id="langSwitch" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/>
+        </svg>
+        <span class="langswitch__codes"><b data-lang="it">IT</b><i>/</i><b data-lang="en">EN</b></span>
+      </button>
+    </div>
+
+    <div>
+      <h1 class="auth__claim" id="authClaim">L'archivio che risponde alle domande</h1>
+      <p class="auth__sub" id="authSub">Documenti letti, classificati e indicizzati automaticamente. Profili costruiti dai CV. Posizioni aperte confrontate con le persone che avete già.</p>
+    </div>
+  </section>
+
+  <section class="auth__form">
+    <div class="auth__box">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px">
+        <span class="logo" aria-hidden="true">
+          <img src="/icon.jpg" alt="TALENTFLOW AI" style="width:40px;height:40px;border-radius:12px;object-fit:cover;display:block;">
+        </span>
+        <span><b style="font-weight:800;letter-spacing:-.02em">TALENTFLOW AI</b>
+          <span style="display:block;font-size:.7rem;color:var(--slate-400);font-weight:500">Semantic Talent &amp; Document Intelligence</span></span>
+      </div>
+
+      <h2 style="font-size:1.32rem;margin-bottom:5px" id="loginTitle">Accedi</h2>
+      <p style="color:var(--slate-500);font-size:.86rem;margin:0 0 24px" id="loginSub">Inserisci le credenziali fornite dall'amministratore.</p>
+
+      <div class="auth__err" id="err" role="alert"></div>
+
+      <form id="form" autocomplete="on">
+        <div class="auth__field">
+          <label for="u" id="userLabel">Nome utente</label>
+          <input id="u" name="username" type="text" autocomplete="username" required autofocus spellcheck="false">
+        </div>
+        <div class="auth__field">
+          <label for="p" id="passLabel">Password</label>
+          <div class="auth__pw">
+            <input id="p" name="password" type="password" autocomplete="current-password" required>
+            <button class="auth__eye" type="button" id="eye" aria-label="Mostra la password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn btn--primary auth__submit" type="submit" id="go">Accedi</button>
+      </form>
+
+      <p class="auth__foot" id="authFoot">La sessione dura 12 ore. Le password non vengono mai registrate nei log né trasmesse in chiaro all'interno dell'applicazione.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+
+const translations = {
+  it: {
+    claim: "L'archivio che risponde alle domande",
+    sub: "Documenti letti, classificati e indicizzati automaticamente. Profili costruiti dai CV. Posizioni aperte confrontate con le persone che avete già.",
+    loginTitle: "Accedi",
+    loginSub: "Inserisci le credenziali fornite dall'amministratore.",
+    userLabel: "Nome utente",
+    passLabel: "Password",
+    submit: "Accedi",
+    verifying: "Verifica…",
+    foot: "La sessione dura 12 ore. Le password non vengono mai registrate nei log né trasmesse in chiaro all'interno dell'applicazione.",
+    loginError: "Accesso non riuscito",
+    serverError: "Server non raggiungibile"
+  },
+  en: {
+    claim: "The archive that answers questions",
+    sub: "Documents are read, classified and indexed automatically. Profiles built from CVs. Open positions compared with the people you already have.",
+    loginTitle: "Sign in",
+    loginSub: "Enter the credentials provided by the administrator.",
+    userLabel: "Username",
+    passLabel: "Password",
+    submit: "Sign in",
+    verifying: "Verifying…",
+    foot: "The session lasts 12 hours. Passwords are never logged nor transmitted in plain text within the application.",
+    loginError: "Login failed",
+    serverError: "Server unreachable"
+  }
+};
+
+let currentLang = 'it';
+
+try {
+  const saved = localStorage.getItem('talentflow.lang');
+  if (saved && translations[saved]) {
+    currentLang = saved;
+  }
+} catch {  }
+
+function setLang(lang) {
+  if (!translations[lang]) return;
+  currentLang = lang;
+  try {
+    localStorage.setItem('talentflow.lang', lang);
+  } catch {  }
+  applyTranslations();
+  updateLangSwitch();
+}
+
+function updateLangSwitch() {
+  document.querySelectorAll('.langswitch__codes b').forEach(el => {
+    el.classList.toggle('is-on', el.dataset.lang === currentLang);
+  });
+}
+
+function applyTranslations() {
+  const t = translations[currentLang];
+  document.getElementById('authClaim').textContent = t.claim;
+  document.getElementById('authSub').textContent = t.sub;
+  document.getElementById('loginTitle').textContent = t.loginTitle;
+  document.getElementById('loginSub').textContent = t.loginSub;
+  document.getElementById('userLabel').textContent = t.userLabel;
+  document.getElementById('passLabel').textContent = t.passLabel;
+  document.getElementById('go').textContent = t.submit;
+  document.getElementById('authFoot').textContent = t.foot;
+  document.documentElement.lang = currentLang === 'it' ? 'it' : 'en';
+}
+
+document.getElementById('langSwitch').addEventListener('click', () => {
+  setLang(currentLang === 'it' ? 'en' : 'it');
+});
+
+applyTranslations();
+updateLangSwitch();
+
+const form = document.getElementById('form');
+const err = document.getElementById('err');
+const go = document.getElementById('go');
+const pw = document.getElementById('p');
+
+document.getElementById('eye').addEventListener('click', () => {
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+  pw.focus();
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.classList.remove('on');
+  go.disabled = true;
+  go.textContent = translations[currentLang].verifying;
+
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('u').value,
+        password: pw.value,
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+
+    if (!r.ok || !d.success) {
+      err.textContent = d.error || translations[currentLang].loginError;
+      err.classList.add('on');
+      pw.value = '';
+      pw.focus();
+      return;
+    }
+    location.href = '/index.html';
+  } catch {
+    err.textContent = translations[currentLang].serverError;
+    err.classList.add('on');
+  } finally {
+    go.disabled = false;
+    go.textContent = translations[currentLang].submit;
+  }
+});
+</script>
+</body>
+</html>

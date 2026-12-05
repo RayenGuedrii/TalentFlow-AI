@@ -1,0 +1,113 @@
+{
+ "ral": [
+  "ral",
+  "retribuzione",
+  "retribuzione annua lorda",
+  "retribuzione_annua_lorda",
+  "compenso_annuo",
+  "stipendio_annuo",
+  "reddito_annuo",
+  "salario_annuo"
+ ],
+ "netto": [
+  "netto",
+  "netto_a_pagare",
+  "totale_netto",
+  "importo_netto",
+  "netto da pagare",
+  "netto pagato",
+  "net pay"
+ ],
+ "lordo": [
+  "lordo",
+  "retribuzione_lorda",
+  "totale_lordo",
+  "importo_lordo",
+  "gross",
+  "gross_pay"
+ ],
+ "totale": [
+  "totale",
+  "totale_fattura",
+  "importo_totale",
+  "total_amount",
+  "grand_total",
+  "amount_total",
+  "totale documento"
+ ],
+ "beneficiario": [
+  "beneficiario",
+  "recipient",
+  "destinatario",
+  "payee",
+  "intestatario",
+  "nome beneficiario"
+ ],
+ "partenza": [
+  "partenza",
+  "from",
+  "departure",
+  "departure_city",
+  "departure airport",
+  "origin",
+  "route_from",
+  "da",
+  "aeroporto_partenza",
+  "citta_partenza"
+ ],
+ "partenza_luogo": [
+  "partenza",
+  "from",
+  "departure",
+  "origin",
+  "aeroporto_partenza",
+  "citta_partenza",
+  "porto_partenza",
+  "departure_city",
+  "departure_airport",
+  "abfahrtshafen",
+  "porto"
+ ],
+ "partenza_data": [
+  "data_partenza",
+  "departure_date",
+  "data_volo",
+  "departure_day"
+ ],
+ "partenza_ora": [
+  "ora_partenza",
+  "departure_time",
+  "abfahrtszeit"
+ ],
+ "arrivo_luogo": [
+  "arrivo",
+  "to",
+  "arrival",
+  "destination",
+  "aeroporto_arrivo",
+  "citta_arrivo",
+  "porto_arrivo",
+  "arrival_city",
+  "arrival_airport",
+  "ankunftshafen",
+  "porto"
+ ],
+ "arrivo_data": [
+  "data_arrivo",
+  "arrival_date"
+ ],
+ "arrivo_ora": [
+  "ora_arrivo",
+  "arrival_time",
+  "ankunftszeit"
+ ],
+ "data_scadenza": [
+  "data_scadenza",
+  "data scadenza",
+  "expiry",
+  "expiration_date",
+  "date_of_expiry",
+  "expiry_date",
+  "scadenza"
+ ]
+}
